@@ -1,4 +1,4 @@
-.hero {
+﻿.hero {
   padding-top: 140px;
   padding-bottom: 0;
   background: var(--parchment);
@@ -183,7 +183,6 @@
 
 .hero__rule { padding-bottom: 0; }
 
-/* Tablet */
 @media (max-width: 900px) {
   .hero {
     padding-top: 72px;
@@ -198,7 +197,6 @@
   }
 }
 
-/* Mobil */
 @media (max-width: 480px) {
   .hero {
     padding-top: 64px;
