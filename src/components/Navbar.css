@@ -2,7 +2,7 @@
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 200;
-  padding: 22px 0;
+  padding: 14px 0;   /* 22px → 14px */
   transition: all 0.32s ease;
   width: 100%;
   box-sizing: border-box;
@@ -12,7 +12,7 @@
   background: rgba(250,247,242,0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--rule);
-  padding: 14px 0;
+  padding: 10px 0;   /* 14px → 10px */
 }
 
 .nav__inner {
