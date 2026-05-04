@@ -4,6 +4,8 @@
   z-index: 200;
   padding: 22px 0;
   transition: all 0.32s ease;
+  width: 100%; /* ← bunu ekle */
+  box-sizing: border-box; /* ← bunu ekle */
 }
 .nav--solid {
   background: rgba(250,247,242,0.96);
@@ -110,4 +112,24 @@
   .nav__links, .nav__cta { display: none; }
   .nav__burger { display: flex; }
   .nav__drawer { display: flex; }
+}
+
+/* Mobil navbar genişlik düzeltmesi */
+@media (max-width: 860px) {
+  .nav {
+    width: 100%;
+    left: 0;
+    right: 0;
+    box-sizing: border-box;
+  }
+
+  .nav__inner {
+    width: 100%;
+    padding: 0 var(--px);
+    box-sizing: border-box;
+  }
+
+  .nav--solid {
+    width: 100%;
+  }
 }
