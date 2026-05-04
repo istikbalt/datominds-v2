@@ -13,8 +13,19 @@ export default function Contact() {
   const submit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    // TODO: replace with Formspree / EmailJS
-    await new Promise(r => setTimeout(r, 1400))
+
+    await fetch('https://formsubmit.co/info@datominds.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        service: form.service,
+        message: form.message,
+        _subject: `New inquiry from ${form.name} — Datominds`,
+      })
+    })
+
     setLoading(false)
     setSent(true)
   }
@@ -35,9 +46,9 @@ export default function Contact() {
             </p>
 
             <div className="contact__info">
-              <a href="mailto:hello@datominds.ca" className="contact__info-row">
+              <a href="mailto:info@datominds.com" className="contact__info-row">
                 <span className="contact__info-label">Email</span>
-                <span className="contact__info-val">hello@datominds.ca</span>
+                <span className="contact__info-val">info@datominds.com</span>
               </a>
               <div className="contact__info-row">
                 <span className="contact__info-label">Location</span>
