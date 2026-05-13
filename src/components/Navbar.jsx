@@ -3,7 +3,7 @@ import './Navbar.css'
 
 const links = [
   { label: 'Services', href: '#services' },
-  { label: 'Domains', href: '#domains' },
+  { label: 'Infrastructure', href: '#infrastructure' },
   { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
 ]
