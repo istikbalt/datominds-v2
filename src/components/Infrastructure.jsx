@@ -43,20 +43,8 @@ export default function Infrastructure() {
                 <span className="dot r"></span><span className="dot y"></span><span className="dot g"></span>
                 <span className="infra__visual-url">noradomain.com</span>
               </div>
-              <div className="infra__visual-body">
-                <div className="infra__server-stack">
-                  {[1, 2, 3].map(i => (
-                    <div key={i} className="infra__server">
-                      <div className="infra__server-lights">
-                        <span className="light blink"></span>
-                        <span className="light"></span>
-                      </div>
-                      <div className="infra__server-lines">
-                        <span></span><span></span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="infra__visual-body" style={{ padding: 0, display: 'flex' }}>
+                <img src="/images/noradomain.png" alt="Noradomain Dashboard" className="infra__screenshot" />
               </div>
             </div>
           </div>

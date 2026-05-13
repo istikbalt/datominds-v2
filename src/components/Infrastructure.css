@@ -99,7 +99,7 @@
 
 .infra__visual-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 500px;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.08);
@@ -140,60 +140,12 @@
   background: #111827;
 }
 
-.infra__server-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.infra__server {
-  background: #1f2937;
-  border: 1px solid #374151;
-  border-radius: 6px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.infra__server-lights {
-  display: flex;
-  gap: 8px;
-}
-
-.infra__server-lights .light {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4b5563;
-}
-
-.infra__server-lights .light.blink {
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  animation: pulse 2s infinite;
-}
-
-.infra__server-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 40%;
-}
-
-.infra__server-lines span {
-  height: 4px;
-  background: #374151;
-  border-radius: 2px;
-}
-
-.infra__server-lines span:nth-child(2) {
-  width: 60%;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+.infra__screenshot {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 900px) {
