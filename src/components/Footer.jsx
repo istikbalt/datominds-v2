@@ -7,7 +7,7 @@ const cols = {
     { label: 'Web Solutions', href: '#services' },
     { label: 'Database Systems', href: '#services' },
     { label: 'AI Automation', href: '#services' },
-    { label: 'Hosting & Domains', href: '#domains' },
+    { label: 'Hosting & Domains', href: '#infrastructure' },
     { label: 'Consulting', href: '#services' },
   ],
   Company: [
@@ -18,9 +18,9 @@ const cols = {
   ],
   Infrastructure: [
     { label: 'Noradomain.com', href: 'https://noradomain.com', ext: true },
-    { label: 'Domain Search', href: '#domains' },
-    { label: 'Business Email', href: '#domains' },
-    { label: 'Hosting', href: '#domains' },
+    { label: 'Domain Search', href: '#infrastructure' },
+    { label: 'Business Email', href: '#infrastructure' },
+    { label: 'Hosting', href: '#infrastructure' },
   ],
 }
 
