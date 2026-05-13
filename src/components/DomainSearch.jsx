@@ -79,7 +79,7 @@ export default function DomainSearch() {
             <div className="dom__results-header">
               <span><strong>{avail}</strong> available for <em>{clean}</em></span>
               {cart.length > 0 && (
-                <a href="https://noradomain.com" target="_blank" rel="noopener" className="dom__proceed btn btn-terra">
+                <a href={`https://noradomain.com/domain-registration/index.php?domain=${cart[0]}`} target="_blank" rel="noopener" className="dom__proceed btn btn-terra">
                   Continue with {cart.length} domain{cart.length > 1 ? 's' : ''} →
                 </a>
               )}

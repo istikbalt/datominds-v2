@@ -1,0 +1,229 @@
+.ai-widget-toggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  z-index: 9999;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s;
+}
+
+.ai-widget-toggle:hover {
+  transform: scale(1.08);
+}
+
+.ai-widget-toggle.open {
+  background: var(--border);
+  color: var(--fg);
+}
+
+.ai-widget-window {
+  position: fixed;
+  bottom: 110px;
+  right: 30px;
+  width: 350px;
+  height: 500px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.12);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.95);
+  transform-origin: bottom right;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ai-widget-window.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.ai-widget-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.ai-widget-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-widget-status {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.ai-widget-header h3 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.ai-widget-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.ai-widget-close:hover {
+  opacity: 1;
+}
+
+.ai-widget-body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fdfdfc;
+}
+
+.ai-msg {
+  display: flex;
+  width: 100%;
+}
+
+.ai-msg.user {
+  justify-content: flex-end;
+}
+
+.ai-msg.ai {
+  justify-content: flex-start;
+}
+
+.ai-msg-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 12px;
+}
+
+.ai-msg.user .ai-msg-bubble {
+  background: var(--fg);
+  color: var(--bg);
+  border-bottom-right-radius: 4px;
+}
+
+.ai-msg.ai .ai-msg-bubble {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-msg-bubble.typing {
+  display: flex;
+  gap: 4px;
+  padding: 16px;
+  align-items: center;
+}
+
+.ai-msg-bubble.typing span {
+  width: 6px;
+  height: 6px;
+  background: var(--text);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: typeBounce 1.4s infinite ease-in-out both;
+}
+
+.ai-msg-bubble.typing span:nth-child(1) { animation-delay: -0.32s; }
+.ai-msg-bubble.typing span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typeBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.ai-widget-input {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  background: var(--bg);
+}
+
+.ai-widget-input input {
+  flex: 1;
+  background: var(--border);
+  border: 1px solid transparent;
+  padding: 12px 16px;
+  border-radius: 24px;
+  font-size: 14px;
+  color: var(--fg);
+  outline: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.ai-widget-input input:focus {
+  background: var(--bg);
+  border-color: var(--fg);
+}
+
+.ai-widget-input button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.ai-widget-input button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .ai-widget-window {
+    width: calc(100% - 40px);
+    right: 20px;
+    bottom: 100px;
+    height: 450px;
+  }
+  .ai-widget-toggle {
+    right: 20px;
+    bottom: 20px;
+    width: 54px;
+    height: 54px;
+  }
+}
