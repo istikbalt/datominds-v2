@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react'
 import './DbDemo.css'
 
 const initialData = [
-  { id: 'ORD-001', client: 'Tulip Furniture', total: '$1,250', status: 'Shipped', date: '2025-05-10' },
+  { id: 'ORD-001', client: 'istikbalturut.com', total: '$1,250', status: 'Shipped', date: '2025-05-10' },
   { id: 'ORD-002', client: 'Arsiv Docs', total: '$450', status: 'Processing', date: '2025-05-11' },
   { id: 'ORD-003', client: 'iTurut LLC', total: '$2,100', status: 'Delivered', date: '2025-05-08' },
   { id: 'ORD-004', client: 'Datominds', total: '$8,000', status: 'Processing', date: '2025-05-12' },
