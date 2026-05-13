@@ -42,7 +42,7 @@ export default function Footer() {
             <p className="footer__tagline">
               Business technology solutions<br/>for small and growing companies.
             </p>
-            <a href="mailto:hello@datominds.ca" className="footer__email">hello@datominds.ca</a>
+            <a href="mailto:info@datominds.com" className="footer__email">info@datominds.com</a>
           </div>
 
           {Object.entries(cols).map(([title, links]) => (

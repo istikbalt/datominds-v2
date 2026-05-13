@@ -46,7 +46,7 @@ export default function About() {
                 <Line cmd="cat mission.txt" out="Smart tech for growing businesses." />
                 <Line cmd="ls services/" multiOut={['web-solutions/','database-systems/','ai-automation/','hosting-domains/','consulting/']} />
                 <Line cmd="uptime" out="8+ years, still shipping." />
-                <Line cmd="ping hello@datominds.ca" out="PONG — we respond within 24h." green />
+                <Line cmd="ping info@datominds.com" out="PONG — we respond within 24h." green />
                 <p className="tl-cursor">█</p>
               </div>
             </div>
