@@ -1,11 +1,5 @@
 import './Hero.css'
 
-const stats = [
-  { n: '50+', label: 'Projects delivered' },
-  { n: '8+',  label: 'Years in business' },
-  { n: '100%', label: 'Ownership at handoff' },
-]
-
 export default function Hero() {
   return (
     <section className="hero">
@@ -38,14 +32,6 @@ export default function Hero() {
             <a href="#services" className="btn btn-outline">View services</a>
           </div>
 
-          <div className="hero__stats">
-            {stats.map((s,i) => (
-              <div key={i} className="hero__stat">
-                <span className="hero__stat-n">{s.n}</span>
-                <span className="hero__stat-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="hero__right">
