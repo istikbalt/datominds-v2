@@ -14,22 +14,13 @@ export default function Contact() {
     e.preventDefault()
     setLoading(true)
     try {
-      const res = await fetch('https://formsubmit.co/ajax/9615715113a57b7384bd7f4bbd1b86ac', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          service: form.service,
-          message: form.message,
-          _subject: `New inquiry from ${form.name} — Datominds`,
-        })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form)
       })
       const data = await res.json()
-      if (data.success === 'true' || data.success === true) {
+      if (data.success) {
         setSent(true)
       } else {
         alert('Something went wrong. Please try again.')
