@@ -14,7 +14,7 @@ export default function Contact() {
     e.preventDefault()
     setLoading(true)
     try {
-      const res = await fetch('https://formsubmit.co/ajax/info@datominds.com', {
+      const res = await fetch('https://formsubmit.co/ajax/9615715113a57b7384bd7f4bbd1b86ac', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
