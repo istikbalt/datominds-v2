@@ -1,67 +1,75 @@
-import { useState } from 'react'
-import { services } from '../data/services'
+import { useLanguage } from '../context/LanguageContext'
+import { content } from '../data/content'
 import './Services.css'
 
-export default function Services() {
-  const [open, setOpen] = useState(null)
+export default function Services({ onSelectService }) {
+  const { lang } = useLanguage()
+  const t = content[lang].services
+
+  const handlePick = (serviceTitle) => {
+    if (onSelectService) {
+      onSelectService(serviceTitle)
+    }
+    const el = document.getElementById('contact')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <section className="svc" id="services">
       <div className="wrap">
         <div className="svc__head">
-          <span className="eyebrow">What we do</span>
-          <h2 className="svc__title">
-            End-to-end technology<br/>
-            for growing businesses.
-          </h2>
-          <p className="svc__desc">
-            One team, one contact, no handoffs. We cover the full stack from your first website to complex backend systems.
-          </p>
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h2 className="svc__title">{t.title}</h2>
+          <p className="svc__desc">{t.desc}</p>
         </div>
 
-        <div className="svc__list">
-          {services.map((s, i) => (
-            <div
-              key={s.code}
-              className={`svc__item ${open === i ? 'open' : ''} svc__item--${s.color}`}
+        <div className="svc__grid">
+          {t.items.map((s) => (
+            <article
+              key={s.id}
+              id={`service-${s.id}`}
+              className={`svc__card svc__card--${s.accent}`}
             >
-              <button className="svc__row" onClick={() => setOpen(open === i ? null : i)}>
-                <span className="svc__item-code">{s.code}</span>
-                <span className="svc__item-title">{s.title}</span>
-                <span className="svc__item-tagline">{s.tagline}</span>
-                <span className="svc__item-arrow">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </span>
-              </button>
-
-              <div className="svc__body">
-                <p className="svc__body-desc">{s.desc}</p>
-                <ul className="svc__body-items">
-                  {s.items.map((item, j) => (
-                    <li key={j}>
-                      <span className="svc__check">→</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {s.badge && (
-                  <a href={s.badgeLink} target="_blank" rel="noopener" className="svc__badge">
-                    {s.badge} ↗
-                  </a>
-                )}
+              <div className="svc__card-top">
+                <span className="svc__code">{s.code}</span>
+                <button
+                  type="button"
+                  className="svc__pick"
+                  onClick={() => handlePick(s.title)}
+                >
+                  {lang === 'tr' ? '+ Kapsama ekle' : '+ Add to scope'}
+                </button>
               </div>
-            </div>
+
+              <h3 className="svc__card-title">{s.title}</h3>
+              <p className="svc__card-tagline">{s.tagline}</p>
+
+              <ul className="svc__bullets">
+                {s.bullets.map((b, idx) => (
+                  <li key={idx}>
+                    <span className="svc__arrow" aria-hidden="true">→</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
 
         <div className="svc__foot">
-          <p>Not sure which service fits?</p>
+          <p>{t.footText}</p>
           <a href="#contact" className="btn btn-outline">
-            Talk to us — it's free
+            {t.footCta}
             <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-              <path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+              <path
+                d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </a>
         </div>

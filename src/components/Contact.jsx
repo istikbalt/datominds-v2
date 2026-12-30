@@ -1,111 +1,235 @@
 import { useState } from 'react'
+import { useLanguage } from '../context/LanguageContext'
+import { content } from '../data/content'
 import './Contact.css'
 
-const serviceOptions = ['Web Solutions','Database Systems','AI Automation','Hosting & Domains','Technical Consulting','Not sure yet']
+export default function Contact({ selectedServices, setSelectedServices }) {
+  const { lang } = useLanguage()
+  const t = content[lang].contact
+  const coreServices = content[lang].services.items
 
-export default function Contact() {
-  const [form, setForm] = useState({ name:'', email:'', service:'', message:'' })
+  const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const update = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
+  const toggleItem = (label) => {
+    setSelectedServices((prev) =>
+      prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]
+    )
+  }
+
+  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   const submit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setError('')
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          ...form,
+          selectedServices,
+          service: selectedServices.join(', '),
+          lang,
+        }),
       })
       const data = await res.json()
-      if (data.success) {
+      if (res.ok && data.success) {
         setSent(true)
       } else {
-        alert('Something went wrong. Please try again.')
+        setError(t.form.errorGeneric)
       }
-    } catch (err) {
-      alert('Network error. Please try again.')
+    } catch {
+      setError(t.form.errorGeneric)
     } finally {
       setLoading(false)
     }
   }
 
+  const resetForm = () => {
+    setForm({ name: '', email: '', company: '', message: '' })
+    setSelectedServices([])
+    setSent(false)
+    setError('')
+  }
+
   return (
-    <section className="contact" id="contact">
+    <section className="contact bg-blueprint" id="contact">
       <div className="wrap">
+        <div className="contact__head">
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h2 className="contact__title">
+            {t.titleStart}
+            <em>{t.titleEm}</em>
+          </h2>
+          <p className="contact__desc">{t.desc}</p>
+        </div>
+
         <div className="contact__grid">
+          {/* Left: Interactive Scope Picker + Direct Info */}
+          <div className="contact__scope">
+            <div className="contact__scope-card">
+              <p className="contact__scope-label">{t.step1Label}</p>
 
-          <div className="contact__left">
-            <span className="eyebrow">Contact</span>
-            <h2 className="contact__title">
-              Let's build<br/>
-              <em>something real.</em>
-            </h2>
-            <p className="contact__desc">
-              Tell us what you're working on. We'll respond within one business day with honest thoughts — no pitch, no pressure.
-            </p>
-
-            <div className="contact__info">
-              <a href="mailto:info@datominds.com" className="contact__info-row">
-                <span className="contact__info-label">Email</span>
-                <span className="contact__info-val">info@datominds.com</span>
-              </a>
-              <div className="contact__info-row">
-                <span className="contact__info-label">Location</span>
-                <span className="contact__info-val">Toronto, ON — Remote worldwide</span>
+              <div className="contact__chips">
+                {coreServices.map((s) => {
+                  const active = selectedServices.includes(s.title)
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className={`contact__chip ${active ? 'active' : ''}`}
+                      onClick={() => toggleItem(s.title)}
+                    >
+                      <span className="contact__chip-check">{active ? '✓' : '+'}</span>
+                      <span>{s.short}</span>
+                    </button>
+                  )
+                })}
               </div>
-              <div className="contact__info-row">
-                <span className="contact__info-label">Response</span>
-                <span className="contact__info-val">Within 24 hours</span>
+
+              <p className="contact__sub-label">{t.quickNeedsLabel}</p>
+              <div className="contact__chips contact__chips--sm">
+                {t.quickNeeds.map((item) => {
+                  const active = selectedServices.includes(item)
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      className={`contact__chip contact__chip--sm ${active ? 'active' : ''}`}
+                      onClick={() => toggleItem(item)}
+                    >
+                      <span className="contact__chip-check">{active ? '✓' : '+'}</span>
+                      <span>{item}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="contact__summary">
+                <div className="contact__summary-top">
+                  <span>{t.summaryTitle}</span>
+                  <span className="contact__summary-count">{selectedServices.length}</span>
+                </div>
+                {selectedServices.length === 0 ? (
+                  <p className="contact__summary-empty">{t.summaryEmpty}</p>
+                ) : (
+                  <div className="contact__summary-list">
+                    {selectedServices.map((item) => (
+                      <span key={item} className="contact__summary-pill">
+                        {item}
+                        <button
+                          type="button"
+                          onClick={() => toggleItem(item)}
+                          aria-label={`Remove ${item}`}
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <p className="contact__summary-promise">✓ {t.summaryPromise}</p>
+              </div>
+            </div>
+
+            <div className="contact__direct">
+              <a href="mailto:info@datominds.com" className="contact__direct-row">
+                <span className="contact__direct-k">{t.directEmailLabel}</span>
+                <span className="contact__direct-v">info@datominds.com</span>
+              </a>
+              <div className="contact__direct-row">
+                <span className="contact__direct-k">{t.directLocLabel}</span>
+                <span className="contact__direct-v">{t.directLocVal}</span>
+              </div>
+              <div className="contact__direct-row">
+                <span className="contact__direct-k">{t.directRespLabel}</span>
+                <span className="contact__direct-v">{t.directRespVal}</span>
               </div>
             </div>
           </div>
 
-          <div className="contact__right">
+          {/* Right: Clean Form */}
+          <div className="contact__form-wrap">
             {sent ? (
               <div className="contact__success">
                 <div className="contact__success-mark">✓</div>
-                <h3>Message received.</h3>
-                <p>We'll be in touch within one business day.</p>
+                <h3>{t.form.successTitle}</h3>
+                <p>{t.form.successDesc}</p>
+                <button type="button" className="btn btn-outline btn-sm" onClick={resetForm}>
+                  {t.form.anotherBtn}
+                </button>
               </div>
             ) : (
               <form className="contact__form" onSubmit={submit}>
                 <div className="contact__row">
                   <div className="contact__field">
-                    <label>Your name</label>
-                    <input type="text" name="name" placeholder="Jane Smith" value={form.name} onChange={update} required />
+                    <label htmlFor="c-name">{t.form.nameLabel}</label>
+                    <input
+                      id="c-name"
+                      type="text"
+                      name="name"
+                      placeholder={t.form.namePh}
+                      value={form.name}
+                      onChange={update}
+                      required
+                    />
                   </div>
                   <div className="contact__field">
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="jane@company.com" value={form.email} onChange={update} required />
+                    <label htmlFor="c-email">{t.form.emailLabel}</label>
+                    <input
+                      id="c-email"
+                      type="email"
+                      name="email"
+                      placeholder={t.form.emailPh}
+                      value={form.email}
+                      onChange={update}
+                      required
+                    />
                   </div>
                 </div>
 
                 <div className="contact__field">
-                  <label>What are you looking for?</label>
-                  <select name="service" value={form.service} onChange={update} required>
-                    <option value="">Select a service…</option>
-                    {serviceOptions.map(o => <option key={o} value={o}>{o}</option>)}
-                  </select>
+                  <label htmlFor="c-company">{t.form.companyLabel}</label>
+                  <input
+                    id="c-company"
+                    type="text"
+                    name="company"
+                    placeholder={t.form.companyPh}
+                    value={form.company}
+                    onChange={update}
+                  />
                 </div>
 
                 <div className="contact__field">
-                  <label>Tell us about your project</label>
-                  <textarea name="message" rows={5} placeholder="What are you building? What problem are you trying to solve?" value={form.message} onChange={update} required />
+                  <label htmlFor="c-message">{t.form.messageLabel}</label>
+                  <textarea
+                    id="c-message"
+                    name="message"
+                    rows={5}
+                    placeholder={t.form.messagePh}
+                    value={form.message}
+                    onChange={update}
+                    required
+                  />
                 </div>
 
-                <button type="submit" className="contact__submit btn btn-fill" disabled={loading}>
-                  {loading
-                    ? <span className="contact__spinner" />
-                    : <>Send message <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg></>
-                  }
+                {error && <p className="contact__error">{error}</p>}
+
+                <button
+                  type="submit"
+                  className="btn btn-fill contact__submit"
+                  disabled={loading}
+                >
+                  {loading ? t.form.sending : `${t.form.submit} →`}
                 </button>
               </form>
             )}
           </div>
-
         </div>
       </div>
     </section>
