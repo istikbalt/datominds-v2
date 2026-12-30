@@ -60,18 +60,28 @@ export default function Services({ onSelectService }) {
 
         <div className="svc__foot">
           <p>{t.footText}</p>
-          <a href="#contact" className="btn btn-outline">
-            {t.footCta}
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-              <path
-                d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
+          <div className="svc__foot-actions">
+            <a
+              href="/brosur.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              {lang === 'tr' ? '↓ PDF Hizmet Broşürü (TR/EN)' : '↓ PDF Service Brochure (EN/TR)'}
+            </a>
+            <a href="#contact" className="btn btn-fill">
+              {t.footCta}
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path
+                  d="M2 6.5h9M6.5 2l4.5 4.5L6.5 11"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>

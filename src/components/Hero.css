@@ -73,6 +73,18 @@
   margin-bottom: 36px;
 }
 
+.hero__pdf-btn {
+  border-color: var(--terra-border);
+  color: var(--terra);
+  background: var(--surface);
+}
+
+.hero__pdf-btn:hover {
+  border-color: var(--terra);
+  background: var(--terra-pale);
+  color: var(--terra);
+}
+
 .hero__metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

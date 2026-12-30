@@ -147,6 +147,12 @@
   color: var(--forest);
 }
 
+.svc__foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 @media (max-width: 860px) {
   .svc__grid {
     grid-template-columns: 1fr;

@@ -70,6 +70,11 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/brosur.pdf" target="_blank" rel="noopener noreferrer" className="footer__link">
+                  {lang === 'tr' ? 'PDF Broşür (TR/EN) ↗' : 'PDF Brochure (EN/TR) ↗'}
+                </a>
+              </li>
+              <li>
                 <a href="#contact" className="footer__link">
                   {nav.cta} →
                 </a>
