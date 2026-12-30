@@ -21,7 +21,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-light);
-  white-space: nowrap;
+  line-height: 1.5;
 }
 
 .trust__brands {

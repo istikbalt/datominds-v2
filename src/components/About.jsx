@@ -61,6 +61,14 @@ export default function About() {
               </div>
               <span className="about__cta-arrow" aria-hidden="true">→</span>
             </a>
+
+            <div className="about__schools" aria-label="Academic institutions">
+              <img src="/logos/schools/humber.png" alt="Humber Polytechnic" loading="lazy" />
+              <img src="/logos/schools/george-brown.png" alt="George Brown College" className="about__school-badge" loading="lazy" />
+              <img src="/logos/schools/seneca.png" alt="Seneca Polytechnic" loading="lazy" />
+              <img src="/logos/schools/canadian-business-college.png" alt="Canadian Business College" loading="lazy" />
+              <img src="/logos/schools/bogazici.png" alt="Boğaziçi University" className="about__school-seal" loading="lazy" />
+            </div>
           </div>
         </div>
       </div>
