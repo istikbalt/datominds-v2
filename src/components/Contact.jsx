@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../data/content'
+import { trackLeadSubmission } from '../utils/analytics'
 import './Contact.css'
 
 export default function Contact({ selectedServices, setSelectedServices }) {
@@ -39,6 +40,7 @@ export default function Contact({ selectedServices, setSelectedServices }) {
       })
       const data = await res.json()
       if (res.ok && data.success) {
+        trackLeadSubmission({ lang, servicesCount: selectedServices.length })
         setSent(true)
       } else {
         setError(t.form.errorGeneric)

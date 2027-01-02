@@ -10,6 +10,11 @@ const STORAGE_KEY = 'datominds_lang_choice'
 function detectInitialLang() {
   if (typeof window === 'undefined') return 'en'
 
+  const path = (window.location.pathname || '').toLowerCase()
+  if (path === '/tr' || path.startsWith('/tr/')) {
+    return 'tr'
+  }
+
   const params = new URLSearchParams(window.location.search)
   const urlLang = (params.get('lang') || '').toLowerCase()
   if (urlLang === 'tr' || urlLang === 'en') {
@@ -50,12 +55,20 @@ export function LanguageProvider({ children }) {
   }, [lang])
 
   useEffect(() => {
+    const path = (window.location.pathname || '').toLowerCase()
     const params = new URLSearchParams(window.location.search)
     const urlLang = (params.get('lang') || '').toLowerCase()
     const saved = window.localStorage.getItem(STORAGE_KEY)
 
-    // Only query IP geo when user hasn't explicitly forced or saved a language
-    if (urlLang === 'tr' || urlLang === 'en' || saved === 'tr' || saved === 'en') {
+    // Only query IP geo when user hasn't opened /tr, forced ?lang, or saved a language
+    if (
+      path === '/tr' ||
+      path.startsWith('/tr/') ||
+      urlLang === 'tr' ||
+      urlLang === 'en' ||
+      saved === 'tr' ||
+      saved === 'en'
+    ) {
       return
     }
 
